@@ -20,11 +20,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 header{color:#fff;padding-block:26px 14px;display:flex;align-items:center;gap:16px}header .ic{width:76px;height:76px}h1{font-size:clamp(18px,4.2vw,36px);text-shadow:3px 3px #0007}header p{font-size:17px}header a{color:inherit;text-decoration:none}
 .bar{position:sticky;top:0;z-index:5;background:var(--g1);border-block:3px solid #111;padding-block:10px}
 .s{display:flex;gap:8px}.s input{flex:1;height:50px;border:3px solid #111;border-radius:0;padding:0 14px;background:#fff;color:#22261f;font-size:17px}
-#st{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none;padding:3px}#st::-webkit-scrollbar{display:none}
+.sr{display:flex;gap:6px;align-items:center;margin-top:8px}.sr>.btn{flex:none;width:46px;min-height:46px;padding:0;font-size:26px}@media(pointer:coarse) and (max-width:600px){.sr>.btn{display:none}}
+#st{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}#st::-webkit-scrollbar{display:none}
 #st button{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:2px 13px 2px 8px;border:0;background:#0004;color:#fff}#st .ic{width:32px;height:32px}#st button[aria-pressed=true]{background:var(--or);color:#1d0f00;font-weight:700}
 </style>
 <header class="w"><span id="lg"></span><div><h1><a href="#" id="hm">Рецепты Crop&nbsp;&amp;&nbsp;Kettle</a></h1><p>Что положить, куда и что получится</p></div></header>
-<div class="bar"><div class="w"><div class="s"><input id="q" type="search" placeholder="Бургер, сыр, морковь" aria-label="Поиск рецепта" autocomplete="off"><button class="btn" id="clr">Сброс</button></div><div id="st" role="group" aria-label="Категория"></div></div></div>
+<div class="bar"><div class="w"><div class="s"><input id="q" type="search" placeholder="Бургер, сыр, морковь" aria-label="Поиск рецепта" autocomplete="off"><button class="btn" id="clr">Сброс</button></div><div class="sr"><button class="btn" id="sl" aria-label="Листать категории влево">‹</button><div id="st" role="group" aria-label="Категория"></div><button class="btn" id="sn" aria-label="Листать категории вправо">›</button></div></div></div>
 <style>
 .tt{color:#fff;font-size:18px;margin:30px 0 14px;text-shadow:2px 2px #0007}
 #cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#cats button{padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#cats .ic{width:80px;height:80px}@media(min-width:900px){#cats{grid-template-columns:repeat(5,1fr)}}#cats b{font-size:17px}#cats span{color:var(--dim);font-size:14px;line-height:1}#cats button:hover{background:var(--orl);color:#1d0f00}#cats button:hover span{color:#1d0f00}
@@ -297,7 +298,10 @@ function draw(){const P=R.filter(r=>!st||inC(r,st)),k=N(q.trim());let h='';$('ho
  $('st').innerHTML=[['','Главная','','$hand'],...Object.keys(K).map(c=>[c,K[c][0],R.filter(r=>inC(r,c)).length,K[c][1]])].map(([s,t,n,i])=>`<button data-s="${s}" aria-pressed="${s==st}">${s?ico(i):''}<span>${t} ${n}</span></button>`).join('')}
 function top(){const b=document.querySelector('header').offsetHeight;if(scrollY>b)scrollTo(0,b)}
 $('q').addEventListener('input',e=>{q=e.target.value;draw();top()});
-const go=c=>{st=K[c]?c:'';q=$('q').value='';draw();top();$('st').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})},nav=c=>{if(location.hash.slice(1)==c)go(c);else location.hash=c};
+const T=$('st'),ends=()=>{const m=T.scrollWidth-T.clientWidth;$('sl').hidden=$('sn').hidden=m<4&&T.clientWidth>T.parentNode.clientWidth-120;$('sl').disabled=T.scrollLeft<4;$('sn').disabled=T.scrollLeft>m-4},cen=()=>{const b=T.querySelector('[aria-pressed=true]');if(b)T.scrollLeft=b.offsetLeft-T.offsetLeft-(T.clientWidth-b.offsetWidth)/2;ends()},by1=d=>T.scrollBy({left:d*T.clientWidth*.7,behavior:still?'auto':'smooth'});
+$('sl').onclick=()=>by1(-1);$('sn').onclick=()=>by1(1);T.addEventListener('scroll',ends);addEventListener('resize',ends);document.fonts?.ready.then(cen);
+T.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const m=T.scrollWidth-T.clientWidth,d=e.deltaY*(e.deltaMode?30:1);if(d<0?T.scrollLeft>1:T.scrollLeft<m-1){e.preventDefault();T.scrollLeft+=d}},{passive:false});
+const go=c=>{st=K[c]?c:'';q=$('q').value='';draw();top();cen()},nav=c=>{if(location.hash.slice(1)==c)go(c);else location.hash=c};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));$('clr').onclick=()=>nav('');$('hm').onclick=e=>{e.preventDefault();nav('')};
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nav(b.dataset.s)});$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nav(b.dataset.s)});
 $('cats').innerHTML=Object.keys(K).map(c=>`<button class="pan" data-s="${c}">${ico(K[c][1])}<b class="px">${K[c][0]}</b><span>Рецептов: ${R.filter(r=>inC(r,c)).length}</span></button>`).join('');$('lg').innerHTML=ico('hamburger');$('wp').innerHTML=['hamburger','pizza','cupcake','sushi','ramen','taco','pink_donut'].map(k=>`<span class="slot">${ico(k)}</span>`).join('');
@@ -309,7 +313,7 @@ new IntersectionObserver(es=>es.forEach(e=>hs.flat().forEach(a=>e.isIntersecting
 const F=(i,t,p)=>`<div class="fr"><span class="slot">${ico(i)}</span><div><b>${t}</b><p>${p}</p></div></div>`;
 $('src').innerHTML=[['tomato','Помидор, кукуруза, капуста','Ломай траву: вместо половины семян пшеницы выпадут семена датапака. Сажай на грядку.'],['rice','Рис','Семена тоже из травы. Сажай на землю под водой глубиной в один блок.'],['chili_pepper','Перец чили','Семена в сундуках адской крепости.'],['grapes','Виноград','Семена в сундуках с припасами на затонувших кораблях.'],['coffee_cherries','Кофейные вишни','Сундуки храма в джунглях или странствующий торговец за 15 изумрудов.'],['any-seed','Больше семян','Положи урожай в компостер: в половине случаев вернётся семечко.'],['hollow_vessel','Полый сосуд, феска, квакнувшая плита','Редкие награды из посылок Физза. Карту к его хижине продаёт картограф 2 уровня за 8 изумрудов и компас.'],['foodie_book','Листки с секретными рецептами','Продаёт мясник за 20 изумрудов и бумагу, ещё лежат в сундуке у хижины Физза.'],['cookbook','«Сборник пивовара»','Сундук с картой на затонувшем корабле. Внутри рецепты вин.']].map(a=>F(...a)).join('');
 $('gr').innerHTML=Object.entries(G).map(([k,g])=>F(k,g[0],g[1].replace(/^./,c=>c.toUpperCase()))).join('');
-st=K[location.hash.slice(1)]?location.hash.slice(1):'';draw();
+st=K[location.hash.slice(1)]?location.hash.slice(1):'';draw();cen();
 
 // --- настоящие иконки из zip зрителя: читаются только в его браузере, никуда не отправляются ---
 const PK='cnk-icons-v1',VK='cnk-vanilla-1.21.11',AK='cnk-asked',RAW='https://raw.githubusercontent.com/misode/mcmeta/1.21.11-assets/assets/minecraft/textures/';

@@ -2,22 +2,22 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рецепты Crop &amp; Kettle</title>
 <meta name="claude:search" content="Справочник всех рецептов датапака Crop &amp; Kettle для Minecraft на русском языке. Категории, поиск по блюду или продукту, рецепты в слотах, как в инвентаре, и анимация приготовления по шагам. Игровой пиксельный стиль: зелёная клетчатая скатерть, светлые панели, тыквенные кнопки. Книга рецептов, вики, cookbook.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Pixelify+Sans:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Press+Start+2P&display=swap">
 <style>
 :root{color-scheme:light dark;--g1:light-dark(#2f6b46,#16301f);--g2:light-dark(#37774f,#1a3824);--pan:light-dark(#f1f0ee,#272b28);--hi:light-dark(#fff,#454c47);--lo:light-dark(#a9a6a1,#121513);--ink:light-dark(#22261f,#f0f3ee);--dim:light-dark(#5d625a,#aab3aa);--slot:light-dark(#c9c6c1,#3a403c);--sl:light-dark(#8d8a85,#191c1a);--sh:light-dark(#f8f7f5,#59615b);--or:light-dark(#f08a24,#e07d1b);--orl:#ffbd6b;--ord:#a65308;--lnk:light-dark(#a34a00,#ffb05c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:repeating-conic-gradient(var(--g1) 0 25%,var(--g2) 0 50%) 0 0/64px 64px;color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3,.px{font-family:"Pixelify Sans","Golos Text",sans-serif;font-weight:600;line-height:1.1}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3,.px{font-weight:700;line-height:1.2}h1,.tt,.gh{font-family:"Press Start 2P","Golos Text",sans-serif;font-weight:400;line-height:1.45}
 .w{max-width:1200px;margin:auto;padding-inline:16px}.ic{display:block;width:44px;height:44px;flex:none}
 button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--orl);outline-offset:2px}a{color:var(--lnk)}
 .pan{background:var(--pan);border:3px solid #111;box-shadow:inset 3px 3px var(--hi),inset -3px -3px var(--lo)}
 .slot{background:var(--slot);box-shadow:inset 3px 3px var(--sl),inset -3px -3px var(--sh);display:grid;place-items:center;border:0;padding:0;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 18px;border:3px solid #111;background:var(--or);color:#1d0f00;box-shadow:inset 3px 3px var(--orl),inset -3px -3px var(--ord);font:600 18px/1.1 "Pixelify Sans","Golos Text",sans-serif;text-decoration:none;text-align:center;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active{box-shadow:inset 3px 3px var(--ord),inset -3px -3px var(--orl)}.btn:disabled{filter:grayscale(1);opacity:.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 18px;border:3px solid #111;background:var(--or);color:#1d0f00;box-shadow:inset 3px 3px var(--orl),inset -3px -3px var(--ord);font:700 16px/1.2 "Golos Text",sans-serif;text-decoration:none;text-align:center;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active{box-shadow:inset 3px 3px var(--ord),inset -3px -3px var(--orl)}.btn:disabled{filter:grayscale(1);opacity:.5}
 .btn.o{background:var(--slot);color:var(--ink);box-shadow:inset 3px 3px var(--sh),inset -3px -3px var(--sl)}
 </style></head><body>
 <style>
-header{color:#fff;padding-block:26px 14px;display:flex;align-items:center;gap:16px}header .ic{width:76px;height:76px}h1{font-size:clamp(32px,7vw,56px);text-shadow:3px 3px #0007}header p{font-size:17px}header a{color:inherit;text-decoration:none}
+header{color:#fff;padding-block:26px 14px;display:flex;align-items:center;gap:16px}header .ic{width:76px;height:76px}h1{font-size:clamp(18px,4.2vw,36px);text-shadow:3px 3px #0007}header p{font-size:17px}header a{color:inherit;text-decoration:none}
 .bar{position:sticky;top:0;z-index:5;background:var(--g1);border-block:3px solid #111;padding-block:10px}
 .s{display:flex;gap:8px}.s input{flex:1;height:50px;border:3px solid #111;border-radius:0;padding:0 14px;background:#fff;color:#22261f;font-size:17px}
 #st{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none;padding:3px}#st::-webkit-scrollbar{display:none}
@@ -26,18 +26,18 @@ header{color:#fff;padding-block:26px 14px;display:flex;align-items:center;gap:16
 <header class="w"><span id="lg"></span><div><h1><a href="#" id="hm">Рецепты Crop&nbsp;&amp;&nbsp;Kettle</a></h1><p>Что положить, куда и что получится</p></div></header>
 <div class="bar"><div class="w"><div class="s"><input id="q" type="search" placeholder="Бургер, сыр, морковь" aria-label="Поиск рецепта" autocomplete="off"><button class="btn" id="clr">Сброс</button></div><div id="st" role="group" aria-label="Категория"></div></div></div>
 <style>
-.tt{color:#fff;font-size:30px;margin:28px 0 14px;text-shadow:2px 2px #0007}
-#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#cats button{padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#cats .ic{width:80px;height:80px}@media(min-width:900px){#cats{grid-template-columns:repeat(5,1fr)}}#cats b{font-size:20px}#cats span{color:var(--dim);font-size:14px;line-height:1}#cats button:hover{background:var(--orl);color:#1d0f00}#cats button:hover span{color:#1d0f00}
-.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}.hc div.x{padding:12px 16px 18px}.hc{padding:3px}.hc h3{font-size:22px}.hc ol{margin-top:6px;padding-left:20px;font-size:15px}
+.tt{color:#fff;font-size:18px;margin:30px 0 14px;text-shadow:2px 2px #0007}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#cats button{padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#cats .ic{width:80px;height:80px}@media(min-width:900px){#cats{grid-template-columns:repeat(5,1fr)}}#cats b{font-size:17px}#cats span{color:var(--dim);font-size:14px;line-height:1}#cats button:hover{background:var(--orl);color:#1d0f00}#cats button:hover span{color:#1d0f00}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}.hc div.x{padding:12px 16px 18px}.hc{padding:3px}.hc h3{font-size:19px}.hc ol{margin-top:6px;padding-left:20px;font-size:15px}
 .stage{position:relative;height:230px;overflow:hidden;background:repeating-linear-gradient(0deg,#0000 0 29px,#b9d3cf 29px 32px),repeating-linear-gradient(90deg,#e3efec 0 29px,#b9d3cf 29px 32px)}.stage::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:repeating-linear-gradient(90deg,#a9713c 0 61px,#7d4f25 61px 64px);border-top:4px solid #5f3a18}
 .stage>*{position:absolute;z-index:1;translate:-50% -50%}.stage .in{z-index:3;text-align:center;width:84px;color:#22261f}.stage .in .ic{margin:auto;width:52px;height:52px}.stage .in span{display:inline-block;font-size:13px;line-height:1.1;margin-top:3px;font-weight:500;background:#fffc;padding:1px 5px}.stage .puff{width:16px;height:16px;background:#fff;border:2px solid #22261f;z-index:2;opacity:0}
 </style>
 <section id="how" class="w"><h2 class="tt">Что готовим?</h2><div id="cats"></div><h2 class="tt">Как это работает</h2><div class="hg" id="hg"></div></section>
 <style>
-main{padding-block:4px 30px}.gh{display:flex;align-items:center;gap:10px;color:#fff;font-size:28px;margin:26px 0 12px;text-shadow:2px 2px #0007}.gh small{font-size:18px;opacity:.85}
+main{padding-block:4px 30px}.gh{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px;margin:26px 0 12px;text-shadow:2px 2px #0007}.gh small{font-size:14px;opacity:.85}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px}.emp{color:#fff;margin-top:26px}
-.c{padding:14px;display:flex;flex-direction:column;gap:12px}.hd{display:flex;gap:12px;align-items:center}.big{width:76px;height:76px;flex:none}.big .ic{width:60px;height:60px}.c h3{font-size:23px;overflow-wrap:anywhere}.en,.f{color:var(--dim);font-size:14px;line-height:1.35}
-.q{position:absolute;right:2px;bottom:0;font:600 20px/1 "Pixelify Sans",sans-serif;color:#fff;text-shadow:2px 2px #222,-1px -1px #222,1px -1px #222,-1px 1px #222}
+.c{padding:14px;display:flex;flex-direction:column;gap:12px}.hd{display:flex;gap:12px;align-items:center}.big{width:76px;height:76px;flex:none}.big .ic{width:60px;height:60px}.c h3{font-size:19px;overflow-wrap:anywhere}.en,.f{color:var(--dim);font-size:14px;line-height:1.35}
+.q{position:absolute;right:2px;bottom:0;font:700 18px/1 "Golos Text",sans-serif;color:#fff;text-shadow:2px 2px #222,-1px -1px #222,1px -1px #222,-1px 1px #222}
 .fl{display:flex;flex-wrap:wrap;gap:8px 6px}.t1{width:72px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.15;text-align:center;hyphens:auto;color:inherit}.t1 .slot{width:58px;height:58px}.t1.k{color:var(--lnk);font-weight:500}.t1:hover .slot{background:var(--orl)}
 .st1{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}.st1 .ic{width:36px;height:36px}.st1::before{content:"";width:0;border:9px solid #0000;border-left:13px solid var(--or);border-right:0}
 .cr{display:grid;gap:2px;width:max-content}.cr>*{width:52px;height:52px}.cr .ic{width:40px;height:40px}.cr button:hover{background:var(--orl)}.bw{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bw ul{padding:0;list-style:none;font-size:14px;flex:1 1 110px}
@@ -45,10 +45,10 @@ main{padding-block:4px 30px}.gh{display:flex;align-items:center;gap:10px;color:#
 .bx{padding:18px;margin-top:0}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 28px}.fr{display:flex;gap:12px}.fr .slot{width:58px;height:58px;flex:none}.fr b{display:block}.fr p{font-size:15px}
 .pk{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 18px;margin-top:26px}.pk p{flex:1 1 240px}footer{padding-block:24px 34px;color:#fff;font-size:14px}
 dialog{padding:3px;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--ink)}dialog::backdrop{background:#08130dcc}
-.dt{display:flex;gap:12px;align-items:center;padding:12px 14px}.dt h2{font-size:25px;flex:1}dialog .stage{height:min(350px,44dvh)}dialog .stage .in{width:100px}
+.dt{display:flex;gap:12px;align-items:center;padding:12px 14px}.dt h2{font-size:21px;flex:1}dialog .stage{height:min(350px,44dvh)}dialog .stage .in{width:100px}
 .dots{display:flex;gap:4px;overflow-x:auto;padding:12px 14px 0;scrollbar-width:none}.dots .slot{flex:none;width:48px;height:48px}.dots .ic{width:36px;height:36px}.dots button[aria-current=step]{background:var(--or)}
-.tx{padding:10px 16px 0}.tx h3{font-size:22px}.nv{display:flex;gap:8px;padding:14px}.nv .btn{flex:1}
-#wd{width:min(560px,calc(100vw - 20px))}#wd>div{padding:20px}#wd h2{font-size:30px;margin-bottom:8px}#wd .ch{display:grid;gap:10px;margin-top:18px}#wd .pv{display:flex;gap:4px;margin:16px 0 0;flex-wrap:wrap}#wd .pv .slot{width:54px;height:54px}#wd ol{padding-left:22px;margin-top:8px}#wd li{margin-bottom:12px}#wd li .btn{margin-top:6px}#wd label{position:relative}#wd input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#wd label:focus-within{outline:3px solid var(--orl)}#pm{font-weight:500;margin-top:4px}
+.tx{padding:10px 16px 0}.tx h3{font-size:19px}.nv{display:flex;gap:8px;padding:14px}.nv .btn{flex:1}
+#wd{width:min(560px,calc(100vw - 20px))}#wd>div{padding:20px}#wd h2{font-size:24px;margin-bottom:8px}#wd .ch{display:grid;gap:10px;margin-top:18px}#wd .pv{display:flex;gap:4px;margin:16px 0 0;flex-wrap:wrap}#wd .pv .slot{width:54px;height:54px}#wd ol{padding-left:22px;margin-top:8px}#wd li{margin-bottom:12px}#wd li .btn{margin-top:6px}#wd label{position:relative}#wd input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#wd label:focus-within{outline:3px solid var(--orl)}#pm{font-weight:500;margin-top:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <main class="w"><div id="list"></div></main>

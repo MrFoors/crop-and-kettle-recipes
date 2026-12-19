@@ -1,65 +1,62 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рецепты Crop &amp; Kettle</title>
-<meta name="claude:search" content="Справочник всех рецептов датапака Crop &amp; Kettle для Minecraft на русском языке. У каждого рецепта нарисованы продукты, станок и готовое блюдо, а кнопка показывает анимацию приготовления по шагам. Есть поиск и категории. Красная шапка, карточки с рисованными значками. Книга рецептов, вики, cookbook.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<meta name="claude:search" content="Справочник всех рецептов датапака Crop &amp; Kettle для Minecraft на русском языке. Категории, поиск по блюду или продукту, рецепты в слотах, как в инвентаре, и анимация приготовления по шагам. Игровой пиксельный стиль: зелёная клетчатая скатерть, светлые панели, тыквенные кнопки. Книга рецептов, вики, cookbook.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Pixelify+Sans:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0d0a);--ink:light-dark(#24110c,#fbeae3);--dim:light-dark(#70564d,#c3a59a);--red:light-dark(#c4281c,#8c1c13);--but:light-dark(#ffd04a,#f2bd33);--line:light-dark(#ead9d1,#4a2a22);--chip:light-dark(#fbeee8,#34190f);--tile:light-dark(#fbeee8,#e9cfc3);--lnk:light-dark(#a81d12,#ff9d8a)}
+:root{color-scheme:light dark;--g1:light-dark(#2f6b46,#16301f);--g2:light-dark(#37774f,#1a3824);--pan:light-dark(#f1f0ee,#272b28);--hi:light-dark(#fff,#454c47);--lo:light-dark(#a9a6a1,#121513);--ink:light-dark(#22261f,#f0f3ee);--dim:light-dark(#5d625a,#aab3aa);--slot:light-dark(#c9c6c1,#3a403c);--sl:light-dark(#8d8a85,#191c1a);--sh:light-dark(#f8f7f5,#59615b);--or:light-dark(#f08a24,#e07d1b);--orl:#ffbd6b;--ord:#a65308;--lnk:light-dark(#a34a00,#ffb05c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.1}h2{font-size:24px}
-.w{max-width:1240px;margin:auto;padding-inline:16px}.ic{display:block;width:44px;height:44px;flex:none}
-button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--but);outline-offset:2px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:repeating-conic-gradient(var(--g1) 0 25%,var(--g2) 0 50%) 0 0/64px 64px;color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3,.px{font-family:"Pixelify Sans","Golos Text",sans-serif;font-weight:600;line-height:1.1}
+.w{max-width:1200px;margin:auto;padding-inline:16px}.ic{display:block;width:44px;height:44px;flex:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--orl);outline-offset:2px}a{color:var(--lnk)}
+.pan{background:var(--pan);border:3px solid #111;box-shadow:inset 3px 3px var(--hi),inset -3px -3px var(--lo)}
+.slot{background:var(--slot);box-shadow:inset 3px 3px var(--sl),inset -3px -3px var(--sh);display:grid;place-items:center;border:0;padding:0;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 18px;border:3px solid #111;background:var(--or);color:#1d0f00;box-shadow:inset 3px 3px var(--orl),inset -3px -3px var(--ord);font:600 18px/1.1 "Pixelify Sans","Golos Text",sans-serif;text-decoration:none;text-align:center;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn:active{box-shadow:inset 3px 3px var(--ord),inset -3px -3px var(--orl)}.btn:disabled{filter:grayscale(1);opacity:.5}
+.btn.o{background:var(--slot);color:var(--ink);box-shadow:inset 3px 3px var(--sh),inset -3px -3px var(--sl)}
 </style></head><body>
 <style>
-header{background:var(--red);color:#fff;padding-block:24px 16px}h1{font-size:clamp(28px,5.5vw,46px)}header p{margin-top:8px;max-width:60ch}
-.bar{position:sticky;top:0;z-index:2;background:var(--red);color:#fff;padding-bottom:10px}
-.s{display:flex;gap:8px}.s input{flex:1;height:50px;border:0;border-radius:10px;padding:0 14px;background:#fff;color:#24110c;font-size:17px}
-.s button{height:50px;border:0;border-radius:10px;padding:0 16px;background:var(--but);color:#24110c;font-weight:700}
-#st{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:3px;scrollbar-width:thin}
-#st button{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:2px 13px 2px 7px;border:0;border-radius:10px;background:#0003;color:#fff}#st .ic{width:32px;height:32px}
-#st button[aria-pressed=true]{background:var(--but);color:#24110c;font-weight:700}
+header{color:#fff;padding-block:26px 14px;display:flex;align-items:center;gap:16px}header .ic{width:76px;height:76px}h1{font-size:clamp(32px,7vw,56px);text-shadow:3px 3px #0007}header p{font-size:17px}header a{color:inherit;text-decoration:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--g1);border-block:3px solid #111;padding-block:10px}
+.s{display:flex;gap:8px}.s input{flex:1;height:50px;border:3px solid #111;border-radius:0;padding:0 14px;background:#fff;color:#22261f;font-size:17px}
+#st{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none;padding:3px}#st::-webkit-scrollbar{display:none}
+#st button{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:2px 13px 2px 8px;border:0;background:#0004;color:#fff}#st .ic{width:32px;height:32px}#st button[aria-pressed=true]{background:var(--or);color:#1d0f00;font-weight:700}
 </style>
-<header><div class="w"><h1>Рецепты Crop&nbsp;&amp;&nbsp;Kettle</h1><p>Выбери блюдо и нажми «Показать»: анимация по шагам покажет, что куда класть.</p></div></header>
-<div class="bar"><div class="w"><div class="s"><input id="q" type="search" placeholder="Бургер, сыр, морковь" aria-label="Поиск рецепта" autocomplete="off"><button id="clr">Сброс</button></div><div id="st" role="group" aria-label="Категория"></div></div></div>
+<header class="w"><span id="lg"></span><div><h1><a href="#" id="hm">Рецепты Crop&nbsp;&amp;&nbsp;Kettle</a></h1><p>Что положить, куда и что получится</p></div></header>
+<div class="bar"><div class="w"><div class="s"><input id="q" type="search" placeholder="Бургер, сыр, морковь" aria-label="Поиск рецепта" autocomplete="off"><button class="btn" id="clr">Сброс</button></div><div id="st" role="group" aria-label="Категория"></div></div></div>
 <style>
-.how{background:var(--but);color:#24110c;padding-block:26px 30px}.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
-.hc{background:#fff;color:#24110c;border-radius:14px;overflow:hidden}.hc div.x{padding:12px 16px 16px}.hc h3{font-size:18px}.hc ol{margin:6px 0 0;padding-left:20px;font-size:15px}.hc li{margin-bottom:3px}
-.stage{position:relative;height:230px;background:#fbeee8;overflow:hidden}.stage::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:#dcb48f}
-.stage>*{position:absolute;z-index:1;translate:-50% -50%}.stage .sta{width:118px;height:118px;left:50%;top:68%}.stage .res{width:92px;height:92px;left:50%;top:30%;z-index:4}
-.stage .in{z-index:3;text-align:center;width:84px;color:#24110c}.stage .in .ic{margin:auto;width:50px;height:50px}.stage .in span{display:block;font-size:13px;line-height:1.1;margin-top:2px;font-weight:500}
-.stage .tool{width:58px;height:58px;z-index:4}.stage .puff{width:16px;height:16px;border-radius:50%;background:#fff;border:1.5px solid #3b1c12;z-index:2;opacity:0}
-.stage .ray{width:130px;height:130px;border-radius:50%;background:#ffd04a;left:50%;top:30%;z-index:3}
+.tt{color:#fff;font-size:30px;margin:28px 0 14px;text-shadow:2px 2px #0007}
+#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#cats button{padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}#cats .ic{width:80px;height:80px}@media(min-width:900px){#cats{grid-template-columns:repeat(5,1fr)}}#cats b{font-size:20px}#cats span{color:var(--dim);font-size:14px;line-height:1}#cats button:hover{background:var(--orl);color:#1d0f00}#cats button:hover span{color:#1d0f00}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}.hc div.x{padding:12px 16px 18px}.hc{padding:3px}.hc h3{font-size:22px}.hc ol{margin-top:6px;padding-left:20px;font-size:15px}
+.stage{position:relative;height:230px;overflow:hidden;background:repeating-linear-gradient(0deg,#0000 0 29px,#b9d3cf 29px 32px),repeating-linear-gradient(90deg,#e3efec 0 29px,#b9d3cf 29px 32px)}.stage::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:repeating-linear-gradient(90deg,#a9713c 0 61px,#7d4f25 61px 64px);border-top:4px solid #5f3a18}
+.stage>*{position:absolute;z-index:1;translate:-50% -50%}.stage .in{z-index:3;text-align:center;width:84px;color:#22261f}.stage .in .ic{margin:auto;width:52px;height:52px}.stage .in span{display:inline-block;font-size:13px;line-height:1.1;margin-top:3px;font-weight:500;background:#fffc;padding:1px 5px}.stage .puff{width:16px;height:16px;background:#fff;border:2px solid #22261f;z-index:2;opacity:0}
 </style>
-<section class="how" id="how"><div class="w"><h2>Как готовить</h2><div class="hg" id="hg"></div></div></section>
+<section id="how" class="w"><h2 class="tt">Что готовим?</h2><div id="cats"></div><h2 class="tt">Как это работает</h2><div class="hg" id="hg"></div></section>
 <style>
-main{padding-block:24px 48px}.gh{display:flex;align-items:center;gap:10px;margin:34px 0 12px}.gh:first-child{margin-top:0}.gh small{font:500 16px "Golos Text",sans-serif;color:var(--dim)}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.c{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.hd{display:flex;gap:12px;align-items:center}.big{background:var(--but);border-radius:12px;padding:6px}.big .ic{width:60px;height:60px}.c h3{font-size:19px;line-height:1.2;overflow-wrap:anywhere}.en{color:var(--dim);font-size:14px}.f{font-size:14px}
-.q{background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-size:16px}
-.fl{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.t1{position:relative;width:82px;border:0;background:var(--tile);color:#24110c;border-radius:10px;padding:7px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;line-height:1.15;text-align:center;hyphens:auto}
-button.t1:hover{background:var(--but)}.t1.k{box-shadow:inset 0 -3px var(--red)}.t1 b{position:absolute;right:4px;top:4px;background:#24110c;color:#fff;border-radius:6px;padding:1px 6px;font-size:13px}
-.st1{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500}.st1 .ic{width:38px;height:38px;background:var(--tile);border-radius:9px;padding:3px}
-.cr{display:grid;gap:3px;background:#8b8b8b;padding:5px;border-radius:8px;width:max-content}.cr>*{width:50px;height:50px;border:0;border-radius:4px;background:#d3cbc6;padding:4px;display:grid;place-items:center}.cr .ic{width:40px;height:40px}.cr button:hover{background:var(--but)}
-.bw{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bw ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5;flex:1 1 110px}
-.t{font-size:15px;background:var(--chip);border-radius:9px;padding:8px 11px}
-.go{margin-top:auto;border:0;border-radius:10px;background:var(--red);color:#fff;min-height:46px;font-weight:700}.go:hover{filter:brightness(1.12)}
-.sec{border-top:1px solid var(--line);padding-block:34px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 28px;margin-top:16px}.fr{display:flex;gap:12px}.fr .ic{background:var(--tile);border-radius:10px;padding:4px;width:54px;height:54px}.fr b{display:block}.fr p{font-size:15px}
-footer{padding-block:20px;color:var(--dim);font-size:14px}
-dialog{border:0;padding:0;border-radius:18px;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1b0d0acc}
-.dt{display:flex;gap:12px;align-items:center;padding:14px 16px}.dt h2{font-size:20px;flex:1}.dt button{border:0;background:var(--chip);border-radius:10px;min-height:44px;padding:0 14px}
-dialog .stage{height:min(350px,46dvh)}dialog .sta{width:150px;height:150px}dialog .in{width:100px}
-.dots{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 0}.dots button{flex:none;border:2px solid var(--line);background:var(--tile);border-radius:10px;padding:3px}.dots .ic{width:36px;height:36px}.dots button[aria-current=step]{border-color:var(--red);background:var(--but)}
-.tx{padding:10px 16px 0}.tx h3{font-size:19px}.nv{display:flex;gap:8px;padding:14px 16px 16px}.nv button{flex:1;min-height:50px;border:0;border-radius:10px;font-weight:700;background:var(--chip)}.nv .p{background:var(--red);color:#fff}.nv button:disabled{opacity:.4;cursor:default}
+main{padding-block:4px 30px}.gh{display:flex;align-items:center;gap:10px;color:#fff;font-size:28px;margin:26px 0 12px;text-shadow:2px 2px #0007}.gh small{font-size:18px;opacity:.85}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px}.emp{color:#fff;margin-top:26px}
+.c{padding:14px;display:flex;flex-direction:column;gap:12px}.hd{display:flex;gap:12px;align-items:center}.big{width:76px;height:76px;flex:none}.big .ic{width:60px;height:60px}.c h3{font-size:23px;overflow-wrap:anywhere}.en,.f{color:var(--dim);font-size:14px;line-height:1.35}
+.q{position:absolute;right:2px;bottom:0;font:600 20px/1 "Pixelify Sans",sans-serif;color:#fff;text-shadow:2px 2px #222,-1px -1px #222,1px -1px #222,-1px 1px #222}
+.fl{display:flex;flex-wrap:wrap;gap:8px 6px}.t1{width:72px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.15;text-align:center;hyphens:auto;color:inherit}.t1 .slot{width:58px;height:58px}.t1.k{color:var(--lnk);font-weight:500}.t1:hover .slot{background:var(--orl)}
+.st1{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}.st1 .ic{width:36px;height:36px}.st1::before{content:"";width:0;border:9px solid #0000;border-left:13px solid var(--or);border-right:0}
+.cr{display:grid;gap:2px;width:max-content}.cr>*{width:52px;height:52px}.cr .ic{width:40px;height:40px}.cr button:hover{background:var(--orl)}.bw{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.bw ul{padding:0;list-style:none;font-size:14px;flex:1 1 110px}
+.t{font-size:15px;border-left:0;background:var(--slot);padding:8px 11px}.go{margin-top:auto;width:100%}
+.bx{padding:18px;margin-top:0}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 28px}.fr{display:flex;gap:12px}.fr .slot{width:58px;height:58px;flex:none}.fr b{display:block}.fr p{font-size:15px}
+.pk{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 18px;margin-top:26px}.pk p{flex:1 1 240px}footer{padding-block:24px 34px;color:#fff;font-size:14px}
+dialog{padding:3px;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--ink)}dialog::backdrop{background:#08130dcc}
+.dt{display:flex;gap:12px;align-items:center;padding:12px 14px}.dt h2{font-size:25px;flex:1}dialog .stage{height:min(350px,44dvh)}dialog .stage .in{width:100px}
+.dots{display:flex;gap:4px;overflow-x:auto;padding:12px 14px 0;scrollbar-width:none}.dots .slot{flex:none;width:48px;height:48px}.dots .ic{width:36px;height:36px}.dots button[aria-current=step]{background:var(--or)}
+.tx{padding:10px 16px 0}.tx h3{font-size:22px}.nv{display:flex;gap:8px;padding:14px}.nv .btn{flex:1}
+#wd{width:min(560px,calc(100vw - 20px))}#wd>div{padding:20px}#wd h2{font-size:30px;margin-bottom:8px}#wd .ch{display:grid;gap:10px;margin-top:18px}#wd .pv{display:flex;gap:4px;margin:16px 0 0;flex-wrap:wrap}#wd .pv .slot{width:54px;height:54px}#wd ol{padding-left:22px;margin-top:8px}#wd li{margin-bottom:12px}#wd li .btn{margin-top:6px}#wd label{position:relative}#wd input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#wd label:focus-within{outline:3px solid var(--orl)}#pm{font-weight:500;margin-top:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<main class="w" style="padding-top:0"><div class="pk" id="pk"><p id="pt" aria-live="polite"></p><label>Выбрать ресурспак<input type="file" id="pf" accept=".zip,.jar" multiple></label><button id="po" hidden>Вернуть рисунки</button></div><div style="height:24px"></div><div id="list"></div></main>
-<style>.pk{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--chip);border-radius:14px;padding:16px;margin-top:22px}.pk p{flex:1 1 280px;font-size:15px}.pk label,.pk button{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}.pk button{background:var(--but);color:#24110c}.pk input{position:absolute;opacity:0;width:1px;height:1px}.pk label:focus-within{outline:3px solid var(--but)}[hidden]{display:none!important}</style>
-<section class="sec"><div class="w"><h2>Где взять продукты</h2><div class="fg" id="src"></div></div></section>
-<section class="sec"><div class="w"><h2>Что значит «любой»</h2><div class="fg" id="gr"></div></div></section>
+<main class="w"><div id="list"></div></main>
+<section class="w" id="src0"><h2 class="tt" style="margin-top:0">Где взять продукты</h2><div class="pan bx fg" id="src"></div><h2 class="tt">Что значит «любой»</h2><div class="pan bx fg" id="gr"></div><div class="pan pk"><p id="pt"></p><button class="btn" id="pk">Иконки блюд</button></div></section>
 <footer class="w">NOT AN OFFICIAL MINECRAFT WEBSITE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Неофициальный справочник по датапаку версии 1.3.122. Авторы Crop &amp; Kettle: maybejake, Psydoux, evergreenavery, Flooofy. Иконки обычных предметов принадлежат Mojang и загружаются из открытого набора misode/mcmeta. Картинки блюд и станков нарисованы для этой страницы, в игре они выглядят иначе.</footer>
-<dialog id="dlg" aria-labelledby="dn"><div class="dt"><h2 id="dn"></h2><button id="dx">Закрыть</button></div><div class="stage" id="sg"></div><div class="dots" id="dd"></div><div class="tx"><h3 id="dh"></h3><p id="dp"></p></div><div class="nv"><button id="pv">Назад</button><button id="nx" class="p">Дальше</button></div></dialog>
+<dialog id="dlg" class="pan" aria-labelledby="dn"><div class="dt"><h2 id="dn"></h2><button class="btn o" id="dx">Закрыть</button></div><div class="stage" id="sg"></div><div class="dots" id="dd"></div><div class="tx"><h3 id="dh"></h3><p id="dp"></p></div><div class="nv"><button class="btn o" id="pv">Назад</button><button class="btn" id="nx">Дальше</button></div></dialog>
+<dialog id="wd" class="pan" aria-labelledby="wh"><div id="w1"><h2 id="wh">Какие иконки блюд показать?</h2><p>Предметы Minecraft уже как в игре. Блюда Crop &amp; Kettle можно включить из ресурспака. Спросим один раз.</p><div class="pv" id="wp"></div><div class="ch"><button class="btn" id="wy">Как в игре, с ресурспаком</button><button class="btn o" id="wn">Без ресурспака, с рисунками</button></div></div>
+<div id="w2" hidden><h2>Два шага</h2><ol><li>Скачай ресурспак с Modrinth (10 МБ). Если он уже есть на устройстве, пропусти этот шаг.<br><a class="btn o" href="https://cdn.modrinth.com/data/hd2YH2vf/versions/1HOzCnCr/CropAndKettle-v1.3.17-Resource-Pack.zip">Скачать ресурспак</a></li><li>Выбери скачанный zip, распаковывать не нужно.<br><label class="btn">Выбрать файл<input type="file" id="pf" accept=".zip,.jar" multiple></label></li></ol><p id="pm" aria-live="polite">Файл никуда не отправляется, иконки увидишь только ты.</p><div class="ch"><button class="btn o" id="wb">Продолжить без него</button></div></div></dialog>
 <script>
 // Свои значки 32x32: форма + цвета
 const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,B=(x,y,w,h,f,r=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,L=(d,c,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,O=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
@@ -236,9 +233,9 @@ const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=s=>s.toLow
 const key=x=>x[1]&&num[x[1]]!=null?x[1]:num[x[0]]!=null?x[0]:nm[x[0]],ck=c=>key([c,'']),sk=r=>SP[r.id]||S[r.s][1],sn=r=>SN[SP[r.id]]||S[r.s][0];
 let st='',q='';
 const lab=x=>x[0].replace('Медный блок (можно вощёный)','Медный блок').replace(/^Краситель \(.*/,'Краситель').replace(/^Светильник Джека или /,'').replace(/^./,c=>c.toUpperCase());
-const tile=x=>`<button class="t1${x[1]&&!x[1].startsWith('any-')&&by[x[1]]?' k':''}" data-q="${E(x[0])}">${ico(key(x))}${E(lab(x))}${x[2]?`<b>${x[3]?x[2]+' разных':'×'+x[2]}</b>`:''}</button>`;
-const grid=r=>`<div class="bw"><div class="cr" style="grid-template-columns:repeat(${r.g[0].length},50px)">${r.g.flat().map(c=>c?`<button data-q="${E(c)}" title="${E(c)}" aria-label="${E(c)}">${ico(ck(c))}</button>`:'<span></span>').join('')}</div><ul>${r.i.map(x=>`<li>${E(x[0])}${x[2]?' ×'+x[2]:''}</li>`).join('')}</ul></div>`;
-const card=r=>`<article class="c"><div class="hd"><div class="big">${ico(r.id)}</div><div><h3>${E(r.n)}${r.q?` <span class="q">×${r.q}</span>`:''}</h3><div class="en">${E(r.e)}</div>${r.f?`<div class="f">Сытость ${r.f[0]} из 20</div>`:''}</div></div>${r.g?grid(r):`<div class="fl">${r.i.map(tile).join('')}</div>`}<div class="st1">${ico(sk(r))}${sn(r)}</div>${r.t?`<p class="t">${E(r.t)}</p>`:''}<button class="go" data-go="${r.id}">Показать, как сделать</button></article>`;
+const tile=x=>`<button class="t1${x[1]&&!x[1].startsWith('any-')&&by[x[1]]?' k':''}" data-q="${E(x[0])}"><span class="slot">${ico(key(x))}${x[2]?`<b class="q">${x[2]}</b>`:''}</span>${E(lab(x))}${x[3]?', '+x[2]+' разных':''}</button>`;
+const grid=r=>`<div class="bw"><div class="cr" style="grid-template-columns:repeat(${r.g[0].length},52px)">${r.g.flat().map(c=>c?`<button class="slot" data-q="${E(c)}" title="${E(c)}" aria-label="${E(c)}">${ico(ck(c))}</button>`:'<span class="slot"></span>').join('')}</div><ul>${r.i.map(x=>`<li>${E(x[0])}${x[2]?' ×'+x[2]:''}</li>`).join('')}</ul></div>`;
+const card=r=>`<article class="c pan"><div class="hd"><div class="big slot">${ico(r.id)}${r.q?`<b class="q">${r.q}</b>`:''}</div><div><h3>${E(r.n)}</h3><div class="en">${E(r.e)}</div>${r.f?`<div class="f">Сытость ${r.f[0]} из 20</div>`:''}</div></div>${r.g?grid(r):`<div class="fl">${r.i.map(tile).join('')}</div>`}<div class="st1">${ico(sk(r))}${sn(r)}</div>${r.t?`<p class="t">${E(r.t)}</p>`:''}<button class="go btn" data-go="${r.id}">Показать, как сделать</button></article>`;
 
 // --- анимация одного шага ---
 let live=[];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -251,7 +248,7 @@ function play(box,r,big){
  const A=(e,k)=>{if(!still)out.push(e.animate(k,{duration:T,iterations:Infinity}))};
  const gr=r.g||null,W=gr?gr[0].length:0;
  let sta;
- if(gr){const cs=big?58:44;sta=el(box,`<div style="display:grid;grid-template-columns:repeat(3,${cs}px);gap:3px;background:#8b8b8b;border:2px solid #3b1c12;border-radius:8px;padding:5px">${`<i style="background:#d3cbc6;height:${cs}px"></i>`.repeat(9)}</div>`,'gridst',38,50);
+ if(gr){const cs=big?58:44;sta=el(box,`<div style="display:grid;grid-template-columns:repeat(3,${cs}px);gap:3px;background:#8b8b8b;border:3px solid #111;padding:5px">${`<i style="background:#d3cbc6;height:${cs}px"></i>`.repeat(9)}</div>`,'gridst',38,50);
   its.forEach(([name,k,x,y],i)=>{const e=el(box,ico(k),'gi',null);const px=(x-1)*(cs+3),py=(y-1)*(cs+3);e.style.cssText=`left:calc(38% + ${px}px);top:calc(50% + ${py}px);z-index:3`;e.firstChild.style.cssText=`width:${cs-10}px;height:${cs-10}px`;
    const a=500+i*380;A(e,[{opacity:0,transform:'translateY(-40px) scale(1.4)',offset:0},{opacity:0,transform:'translateY(-40px) scale(1.4)',offset:f(a)},{opacity:1,transform:'none',offset:f(a+260)},{opacity:1,transform:'none',offset:.96},{opacity:0,transform:'none',offset:1}])});
  }else{sta=el(box,ico(sk(r),''),'stw',50,big?67:69);sta.firstChild.style.cssText=`width:${big?150:118}px;height:${big?150:118}px`;
@@ -271,7 +268,7 @@ function play(box,r,big){
    ks.push({opacity:0,transform:'none',offset:f(w1+100)},{opacity:0,transform:'none',offset:1});A(e,ks);if(still)e.style.opacity=1}
   else [-34,0,34].forEach((x,i)=>{const e=el(box,'','puff',50,48);e.style.marginLeft=x+'px';A(e,[{opacity:0,transform:'none',offset:0},{opacity:0,transform:'none',offset:f(w0+i*200)},{opacity:.95,transform:'translateY(-12px)',offset:f(w0+i*200+250)},{opacity:0,transform:'translateY(-62px) scale(2)',offset:f(w0+i*200+1100)},{opacity:0,offset:1}])})}
  const rx=gr?80:50,ry=gr?50:27,t=gr?end-300:w1,pop=[{opacity:0,transform:'scale(.2)',offset:0},{opacity:0,transform:'scale(.2)',offset:f(t)},{opacity:1,transform:'scale(1.15)',offset:f(t+280)},{opacity:1,transform:'scale(1)',offset:f(t+420)},{opacity:1,transform:'scale(1)',offset:.955},{opacity:0,transform:'scale(.9)',offset:.97},{opacity:0,transform:'scale(.2)',offset:1}];
- const z=gr?80:big?104:78;for(const [c,h] of [['ry',`<div style="width:${z*1.35}px;height:${z*1.35}px;border-radius:50%;background:#ffd04a"></div>`],['rs',ico(r.id)+(r.q?`<b style="position:absolute;right:-8px;bottom:-4px;background:#c4281c;color:#fff;border-radius:8px;padding:0 8px;font-size:18px">×${r.q}</b>`:'')]]){const e=el(box,h,c,rx,ry);e.style.zIndex=c=='ry'?3:5;if(c=='rs'){e.firstChild.style.width=e.firstChild.style.height=z+'px'}if(still&&!gr){e.style.left='82%';e.style.top='66%'}A(e,pop)}
+ const z=gr?80:big?104:78;for(const [c,h] of [['ry',`<div style="width:${z*1.35}px;height:${z*1.35}px;background:#ffbd6b;border:4px solid #111"></div>`],['rs',ico(r.id)+(r.q?`<b style="position:absolute;right:-8px;bottom:-4px;background:#c4281c;color:#fff;padding:0 8px;font-size:18px">×${r.q}</b>`:'')]]){const e=el(box,h,c,rx,ry);e.style.zIndex=c=='ry'?3:5;if(c=='rs'){e.firstChild.style.width=e.firstChild.style.height=z+'px'}if(still&&!gr){e.style.left='82%';e.style.top='66%'}A(e,pop)}
  return out}
 
 // --- окно по шагам ---
@@ -281,7 +278,7 @@ const TX={pot:'Положи в котёл только эти продукты �
 const say=r=>(r.s=='spec'?'':r.s=='bench'&&!r.g?'Положи на верстак в любом порядке.':TX[r.s])+(r.s=='dist'?r.id.includes('beer')?' Варится 15 секунд.':' Варится один игровой день (20 минут).':'');
 let ch=[],at=0,sa=[];
 function show(i){at=i;sa.forEach(a=>a.cancel());const [r,k]=ch[i];sa=play($('sg'),r,1);$('dh').textContent=`${ch.length>1?`Шаг ${i+1} из ${ch.length}. `:''}${r.n}`;$('dp').textContent=[say(r),r.t,k>1?`Нужно сделать столько раз: ${k}.`:''].filter(Boolean).map(s=>/[.!»]$/.test(s)?s:s+'.').join(' ');
- $('dd').innerHTML=ch.length>1?ch.map(([x],j)=>`<button data-j="${j}" aria-label="Шаг ${j+1}: ${E(x.n)}" title="${E(x.n)}"${j==i?' aria-current="step"':''}>${ico(x.id)}</button>`).join(''):'';$('dd').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});$('pv').disabled=!i;$('pv').hidden=ch.length<2;$('nx').textContent=i<ch.length-1?'Дальше':'Готово'}
+ $('dd').innerHTML=ch.length>1?ch.map(([x],j)=>`<button class="slot" data-j="${j}" aria-label="Шаг ${j+1}: ${E(x.n)}" title="${E(x.n)}"${j==i?' aria-current="step"':''}>${ico(x.id)}</button>`).join(''):'';$('dd').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});$('pv').disabled=!i;$('pv').hidden=ch.length<2;$('nx').textContent=i<ch.length-1?'Дальше':'Готово'}
 function open(id){ch=chain(id);$('dn').textContent=by[id].n;$('dlg').showModal();show(0)}
 $('dlg').addEventListener('close',()=>{if($('dlg').open)return;sa.forEach(a=>a.cancel());$('sg').innerHTML=''});$('dx').onclick=()=>$('dlg').close();$('pv').onclick=()=>show(at-1);$('nx').onclick=()=>at<ch.length-1?show(at+1):$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close();const b=e.target.closest('[data-j]');if(b)show(+b.dataset.j)});
@@ -289,36 +286,40 @@ $('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close();con
 // --- список ---
 R.sort((a,b)=>a.s=='spec'||b.s=='spec'?0:a.n.replace('«','').localeCompare(b.n.replace('«',''),'ru'));
 const inC=(r,c)=>CT[r.id]==c,sec=(t,a,i)=>a.length?`<h2 class="gh">${i?ico(i):''}${t} <small>${a.length}</small></h2><div class="g">${a.map(card).join('')}</div>`:'';
-function draw(){const P=R.filter(r=>!st||inC(r,st)),k=N(q.trim());let h='';$('how').hidden=!!(k||st);
- if(!k)h=Object.keys(K).filter(c=>!st||c==st).map(c=>sec(K[c][0],P.filter(r=>inC(r,c)),K[c][1])).join('');
+function draw(){const P=R.filter(r=>!st||inC(r,st)),k=N(q.trim());let h='';$('how').hidden=$('src0').hidden=!!(k||st);
+ if(!k)h=st?sec(K[st][0],P,K[st][1]):'';
  else{const a=P.filter(r=>N(r.n+' '+r.e).includes(k)).sort((x,y)=>(N(y.n)==k)-(N(x.n)==k)),b=P.filter(r=>!a.includes(r)&&r.i.some(x=>N(x[0]).includes(k))),gs=Object.keys(G).filter(g=>N(G[g][1]).includes(k)),c=P.filter(r=>!a.includes(r)&&!b.includes(r)&&r.i.some(x=>gs.includes(x[1])));
-  h=sec('Как получить',a)+sec('Где используется',b)+sec('Подойдёт вместо «любого»',c)||'<p>Ничего не нашлось. Попробуй короче или по-английски, например «cheese».</p>'}
+  h=sec('Как получить',a)+sec('Где используется',b)+sec('Подойдёт вместо «любого»',c)||'<p class="pan bx emp" style="color:inherit">Ничего не нашлось. Попробуй короче или по-английски, например «cheese».</p>'}
  $('list').innerHTML=h;
- $('st').innerHTML=[['','Все',R.length,'$hand'],...Object.keys(K).map(c=>[c,K[c][0],R.filter(r=>inC(r,c)).length,K[c][1]])].map(([s,t,n,i])=>`<button data-s="${s}" aria-pressed="${s==st}">${s?ico(i):''}<span>${t} ${n}</span></button>`).join('')}
-function top(){const y=$('how').previousElementSibling.previousElementSibling.offsetHeight;const b=document.querySelector('header').offsetHeight;if(scrollY>b)scrollTo(0,b)}
+ $('st').innerHTML=[['','Главная','','$hand'],...Object.keys(K).map(c=>[c,K[c][0],R.filter(r=>inC(r,c)).length,K[c][1]])].map(([s,t,n,i])=>`<button data-s="${s}" aria-pressed="${s==st}">${s?ico(i):''}<span>${t} ${n}</span></button>`).join('')}
+function top(){const b=document.querySelector('header').offsetHeight;if(scrollY>b)scrollTo(0,b)}
 $('q').addEventListener('input',e=>{q=e.target.value;draw();top()});
-$('clr').addEventListener('click',()=>{$('q').value=q='';st='';draw();top()});
-$('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const x=$('st').scrollLeft;st=b.dataset.s;q=$('q').value='';draw();$('st').scrollLeft=x;top()}});
+const go=c=>{st=K[c]?c:'';q=$('q').value='';draw();top();$('st').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})},nav=c=>{if(location.hash.slice(1)==c)go(c);else location.hash=c};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));$('clr').onclick=()=>nav('');$('hm').onclick=e=>{e.preventDefault();nav('')};
+$('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nav(b.dataset.s)});$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nav(b.dataset.s)});
+$('cats').innerHTML=Object.keys(K).map(c=>`<button class="pan" data-s="${c}">${ico(K[c][1])}<b class="px">${K[c][0]}</b><span>Рецептов: ${R.filter(r=>inC(r,c)).length}</span></button>`).join('');$('lg').innerHTML=ico('hamburger');$('wp').innerHTML=['hamburger','pizza','cupcake','sushi','ramen','taco','pink_donut'].map(k=>`<span class="slot">${ico(k)}</span>`).join('');
 $('list').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return open(g.dataset.go);const b=e.target.closest('[data-q]');if(b){q=$('q').value=b.dataset.q;st='';draw();top()}});
 const H=[['spaghetti','Варочный котёл','Положи внутрь только продукты из рецепта, лишний предмет всё ломает.','Подожди около 5 секунд.','Можно класть стаками: готовит по одному блюду.'],['dough','Миска для смешивания','Клади продукты по одному.','Нажми по миске пустой рукой.','Shift и нажатие: забрать всё назад.'],['beef_cutlets','Разделочная доска','Положи продукт на доску.','Нажми по нему любым ножом.'],['grape_wine','Дистиллятор','Поставь котелок со стороны носика.','Положи воду и остальное, вино готово через игровой день, пиво через 15 секунд.','Набери напиток пустой бутылочкой.','Старое вино сильнее: год равен 16 игровым дням.']];
-$('hg').innerHTML=H.map(([id,t,...l])=>`<article class="hc"><div class="stage"></div><div class="x"><h3>${t}</h3><ol>${l.map(s=>`<li>${s}</li>`).join('')}</ol></div></article>`).join('');
+$('hg').innerHTML=H.map(([id,t,...l])=>`<article class="hc pan"><div class="stage"></div><div class="x"><h3>${t}</h3><ol>${l.map(s=>`<li>${s}</li>`).join('')}</ol></div></article>`).join('');
 const hs=[...$('hg').querySelectorAll('.stage')].map((b,i)=>play(b,by[H[i][0]]));
 new IntersectionObserver(es=>es.forEach(e=>hs.flat().forEach(a=>e.isIntersecting?a.play():a.pause()))).observe($('how'));
-const F=(i,t,p)=>`<div class="fr">${ico(i)}<div><b>${t}</b><p>${p}</p></div></div>`;
+const F=(i,t,p)=>`<div class="fr"><span class="slot">${ico(i)}</span><div><b>${t}</b><p>${p}</p></div></div>`;
 $('src').innerHTML=[['tomato','Помидор, кукуруза, капуста','Ломай траву: вместо половины семян пшеницы выпадут семена датапака. Сажай на грядку.'],['rice','Рис','Семена тоже из травы. Сажай на землю под водой глубиной в один блок.'],['chili_pepper','Перец чили','Семена в сундуках адской крепости.'],['grapes','Виноград','Семена в сундуках с припасами на затонувших кораблях.'],['coffee_cherries','Кофейные вишни','Сундуки храма в джунглях или странствующий торговец за 15 изумрудов.'],['any-seed','Больше семян','Положи урожай в компостер: в половине случаев вернётся семечко.'],['hollow_vessel','Полый сосуд, феска, квакнувшая плита','Редкие награды из посылок Физза. Карту к его хижине продаёт картограф 2 уровня за 8 изумрудов и компас.'],['foodie_book','Листки с секретными рецептами','Продаёт мясник за 20 изумрудов и бумагу, ещё лежат в сундуке у хижины Физза.'],['cookbook','«Сборник пивовара»','Сундук с картой на затонувшем корабле. Внутри рецепты вин.']].map(a=>F(...a)).join('');
 $('gr').innerHTML=Object.entries(G).map(([k,g])=>F(k,g[0],g[1].replace(/^./,c=>c.toUpperCase()))).join('');
-draw();
+st=K[location.hash.slice(1)]?location.hash.slice(1):'';draw();
 
 // --- настоящие иконки из zip зрителя: читаются только в его браузере, никуда не отправляются ---
-const PK='cnk-icons-v1',VK='cnk-vanilla-1.21.11',DK='cnk-drawn',RAW='https://raw.githubusercontent.com/misode/mcmeta/1.21.11-assets/assets/minecraft/textures/';
+const PK='cnk-icons-v1',VK='cnk-vanilla-1.21.11',AK='cnk-asked',RAW='https://raw.githubusercontent.com/misode/mcmeta/1.21.11-assets/assets/minecraft/textures/';
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let van=get(VK)||{},own=get(PK)||{},drawn=!!get(DK);
+let van=get(VK)||{},own=get(PK)||{};const pix={};
 // обычные предметы: имя файла из item/, либо [верх, бок, перед?] из block/ для объёмного блока, #цвет для серых текстур
 const VN=Object.fromEntries(`Динамит=tnt_top,tnt_side|Сахар=sugar|Костная мука=bone_meal|Железный меч=iron_sword|Яблоко=apple|any-fruit2=apple|any-water=water_bucket|Картофель=potato|any-pork=porkchop|Бутылочка мёда=honey_bottle|any-disc=music_disc_cat|Семена тыквы=pumpkin_seeds|Камень=stone,stone|Опавшая листва=leaf_litter#a8703a|Красный краситель=red_dye|Белый краситель=white_dye|Пшеница=wheat|any-beef=beef|Бумага=paper|Палка=stick|Морской огурец=sea_pickle|Какао-бобы=cocoa_beans|any-egg=egg|any-chicken=chicken|Сладкие ягоды=sweet_berries|Тыква=pumpkin_top,pumpkin_side|Морковь=carrot|Печенье=cookie|Сушёная ламинария=dried_kelp|any-mutton=mutton|Свёкла=beetroot|Светокамень=glowstone,glowstone|Панцирь шалкера=shulker_shell|Паучий глаз=spider_eye|Кость=bone|Огненный порошок=blaze_powder|Плод хоруса=chorus_fruit|Огненный стержень=blaze_rod|Розовый краситель=pink_dye|Голубой краситель=light_blue_dye|Зелёный краситель=green_dye|Синий краситель=blue_dye|Жёлтый краситель=yellow_dye|Блок травы=grass_block_top#7cbd5a,grass_block_side|any-ice=ice,ice|Гнилая плоть=rotten_flesh|Сноп сена=hay_block_top,hay_block_side|Стеклянная бутылочка=glass_bottle|$bottle=glass_bottle|Подсолнух=block/sunflower_front|Снежок=snowball|Акациевое бревно=acacia_log_top,acacia_log|Сырая говядина=beef|Сырая курятина=chicken|Сырая треска=cod|Висячие корни=block/hanging_roots|Светящиеся ягоды=glow_berries|Сырая баранина=mutton|Сырая свинина=porkchop|Сырая крольчатина=rabbit|Сырой лосось=salmon|Порох=gunpowder|Золотое яблоко=golden_apple|Перо=feather|Заряд ветра=wind_charge|Изумрудный блок=emerald_block,emerald_block|Тотем бессмертия=totem_of_undying|Иглобрюх=pufferfish|Осколок призмарина=prismarine_shard|Осколок аметиста=amethyst_shard|Золотая морковь=golden_carrot|Кроличья лапка=rabbit_foot|Золотой блок=gold_block,gold_block|Кусочек золота=gold_nugget|Зловещая бутылочка=ominous_bottle|Железный слиток=iron_ingot|Любые доски=oak_planks,oak_planks|Любая подвесная табличка=oak_hanging_sign|Вырезанная тыква=pumpkin_top,pumpkin_side,carved_pumpkin|Белая шерсть=white_wool,white_wool|Нить=string|Книга=book|Котёл=cauldron|Костёр=campfire|$fire=campfire|$soul=soul_campfire|Медный слиток=copper_ingot|Любое обтёсанное бревно=stripped_oak_log_top,stripped_oak_log|Алмаз=diamond|Компас=compass_00|Медный блок (можно вощёный)=copper_block,copper_block|Бочка=barrel_top,barrel_side|Ведро воды=water_bucket|Золотой слиток=gold_ingot|Ведро молока=milk_bucket|Деревянная лопата=wooden_shovel|Ведро=bucket|Красная шерсть=red_wool,red_wool|Бамбук=bamboo|Обсидиан=obsidian,obsidian|Стойка для брони=armor_stand|Булыжник=cobblestone,cobblestone|Коптильня=smoker_top,smoker_side,smoker_front|Светильник Джека или вырезанная тыква=pumpkin_top,pumpkin_side,jack_o_lantern|Еловая листва=spruce_leaves#619961,spruce_leaves#619961|Незеритовое улучшение=netherite_upgrade_smithing_template|Незеритовый слиток=netherite_ingot|$smith=smithing_table_top,smithing_table_side,smithing_table_front|$furn=furnace_top,furnace_side,furnace_front|$table=crafting_table_top,crafting_table_side,crafting_table_front|bread=bread`.split('|').map(x=>{const i=x.indexOf('=');return [x.slice(0,i),x.slice(i+1)]}).filter(([k])=>num[k]!=null));
 const AL={'any-milk':'milk_bottle','dough-2':'dough','nothing_burger-2':'nothing_burger',candy:'candy/red',festive_cookie:'festive_cookie/red',gingerbread:'gingerbread/normal',marshmallow:'marshmallow/normal',browned_marshmallow:'marshmallow/browned',toasted_marshmallow:'marshmallow/toasted',burnt_marshmallow:'marshmallow/burnt',volcanic_marshmallow:'marshmallow/volcanic',mystery_meat:'dead_meat',mystery_alive:'mystery_meat',golden_oldie:'candy/caramel'};
 const syms=k=>document.getElementById('i'+num[k]),orig={};keys.forEach(k=>orig[k]=syms(k).innerHTML);
-function skin(){const m=drawn?{}:{...van,...own},v=Object.keys(van).length,c=!!own.hamburger;keys.forEach(k=>{const e=syms(k),u=m[k];e.innerHTML=/^data:image\/png;base64,[\w+/=]+$/.test(u||'')?`<image href="${u}" x="1" y="1" width="30" height="30" style="image-rendering:pixelated"/>`:orig[k]});
- $('pt').innerHTML=drawn?'<b>Сейчас показаны рисунки.</b>':c?'<b>Включены игровые иконки.</b> Иконки блюд взяты из твоего ресурспака и видны только тебе.':'<b>Хочешь, чтобы и блюда были как в игре?</b> <a href="https://cdn.modrinth.com/data/hd2YH2vf/versions/1HOzCnCr/CropAndKettle-v1.3.17-Resource-Pack.zip" style="color:var(--lnk)">Скачай ресурспак с Modrinth</a> (10 МБ, <a href="https://modrinth.com/datapack/crop-and-kettle" style="color:var(--lnk)">страница авторов</a>) и выбери этот zip здесь, не распаковывая. Он никуда не отправляется, иконки увидишь только ты на этом устройстве.';$('po').hidden=!(v||c);$('po').textContent=drawn?'Игровые иконки':'Показать рисунки'}
+function skin(){const m={...pix,...van,...own},c=!!own.hamburger;keys.forEach(k=>{const u=m[k];syms(k).innerHTML=/^data:image\/png;base64,[\w+/=]+$/.test(u||'')?`<image href="${u}" x="1" y="1" width="30" height="30" style="image-rendering:pixelated"/>`:orig[k]});
+ $('pt').innerHTML=c?'<b>Блюда показаны как в игре.</b> Иконки взяты из твоего ресурспака и видны только тебе.':'<b>Блюда показаны рисунками.</b> Можно включить иконки как в игре.';$('pk').textContent=c?'Вернуть рисунки':'Включить иконки'}
+// рисунки переводятся в пиксели, чтобы совпадать с иконками игры
+async function pixel(){const n=32;await Promise.all(keys.map(async k=>{try{const i=new Image;i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 32 32"><g stroke="#3b1c12" stroke-width="1.3" stroke-linejoin="round">${IC[k]}</g></svg>`);await i.decode();const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(i,0,0,n,n);const d=x.getImageData(0,0,n,n);for(let j=3;j<d.data.length;j+=4)d.data[j]=d.data[j]>110?255:0;x.putImageData(d,0,0);pix[k]=c.toDataURL('image/png')}catch{}}));skin()}
 const tex=(m,d=0)=>{if(!m||typeof m!='object'||d>6)return;if(typeof m.model=='string')return m.model;for(const k of ['model','fallback','on_false','on_true','cases','entries','models'])if(m[k]){const v=Array.isArray(m[k])?m[k][0]:m[k],x=tex(v,d+1);if(x)return x}};
 async function vanilla(src,out){const pic=async t=>{const [p,col]=t.split('#'),x=await src(p);if(!x)return;const b=await createImageBitmap(x),n=Math.min(b.width,b.height),c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.drawImage(b,0,0,n,n,0,0,n,n);if(col){g.globalCompositeOperation='multiply';g.fillStyle='#'+col;g.fillRect(0,0,n,n);g.globalCompositeOperation='destination-in';g.drawImage(b,0,0,n,n,0,0,n,n)}return c};
   await Promise.all(Object.entries(VN).map(async([k,v])=>{try{const f=v.split(',');if(f.length<2){const c=await pic(v.includes('/')?v:'item/'+v);if(c)out[k]=c.toDataURL('image/png');return}
@@ -334,11 +335,13 @@ async function load(f){if(!window.JSZip)await new Promise((ok,no)=>{const s=docu
  const all=Object.keys(z.files),root=all.find(p=>p.endsWith('assets/minecraft/textures/item/apple.png'))?.slice(0,-'item/apple.png'.length);
  if(root!=null)await vanilla(async p=>{const x=z.file(root+p+'.png');return x&&new Blob([await x.async('uint8array')],{type:'image/png'})},out);
  return out}
-$('pf').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('pt').textContent='Читаю иконки, это может занять до минуты…';const m={...own};let n=0,bad=[];for(const f of fs)try{const x=await load(f),c=Object.keys(x).length;if(!c)throw 0;n+=c;Object.assign(m,x)}catch{bad.push(f.name)}
- if(n){own=m;put(PK,m);drawn=false;put(DK,null)}skin();
- if(bad.length)$('pt').innerHTML='<b>В этих файлах иконок не нашлось:</b> '+E(bad.join(', '))+'. Нужен zip ресурспака Crop &amp; Kettle.';e.target.value=''});
-$('po').addEventListener('click',()=>{drawn=!drawn;put(DK,drawn||null);skin()});
-skin();
+$('pf').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;$('pm').textContent='Читаю иконки, подожди немного…';const m={...own};let bad=[];for(const f of fs)try{const x=await load(f);if(!Object.keys(x).length)throw 0;Object.assign(m,x)}catch{bad.push(f.name)}
+ e.target.value='';if(bad.length){$('pm').textContent='В этом файле иконок не нашлось: '+bad.join(', ')+'. Нужен zip ресурспака Crop & Kettle.'}if(bad.length<fs.length){own=m;put(PK,m);skin();if(!bad.length)$('wd').close()}});
+const ask=n=>{$('w1').hidden=n>1;$('w2').hidden=n<2;$('pm').textContent='Файл никуда не отправляется, иконки увидишь только ты.';if(!$('wd').open)$('wd').showModal()};
+$('wd').addEventListener('close',()=>put(AK,1));$('wy').onclick=()=>ask(2);$('wn').onclick=$('wb').onclick=()=>$('wd').close();
+$('pk').onclick=()=>{if(own.hamburger){own={};put(PK,null);skin()}else ask(2)};
+if(!get(AK)&&!own.hamburger)ask(1);
+skin();pixel();
 // обычные предметы: файлы игры на сайте не лежат, браузер один раз берёт их из открытого набора misode/mcmeta (как в MF-Blocks); нет сети — остаются рисунки
 if(!Object.keys(van).length){const miss=new Map,src=p=>{if(!miss.has(p))miss.set(p,fetch(RAW+p+'.png').then(r=>r.ok?r.blob():null).catch(()=>null));return miss.get(p)};
  src('item/bread').then(async ok=>{if(!ok)return;const o=await vanilla(src,{});if(Object.keys(o).length){van=o;if(Object.keys(o).length>=Object.keys(VN).length-5)put(VK,o);skin()}})}

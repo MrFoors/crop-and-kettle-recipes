@@ -2,10 +2,12 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рецепты Crop &amp; Kettle</title>
 <meta name="claude:search" content="Справочник всех рецептов датапака Crop &amp; Kettle для Minecraft на русском языке. Категории, поиск по блюду или продукту, рецепты в слотах, как в инвентаре, и анимация приготовления по шагам. Игровой пиксельный стиль: зелёная клетчатая скатерть, светлые панели, тыквенные кнопки. Книга рецептов, вики, cookbook.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Press+Start+2P&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{color-scheme:light dark;--g1:light-dark(#2f6b46,#16301f);--g2:light-dark(#37774f,#1a3824);--pan:light-dark(#f1f0ee,#272b28);--hi:light-dark(#fff,#454c47);--lo:light-dark(#a9a6a1,#121513);--ink:light-dark(#22261f,#f0f3ee);--dim:light-dark(#5d625a,#aab3aa);--slot:light-dark(#c9c6c1,#3a403c);--sl:light-dark(#8d8a85,#191c1a);--sh:light-dark(#f8f7f5,#59615b);--or:light-dark(#f08a24,#e07d1b);--orl:#ffbd6b;--ord:#a65308;--lnk:light-dark(#a34a00,#ffb05c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* пустой каркас не показываем, пока код не заполнил страницу; через 4 с покажется в любом случае */
+body:not(.ok)>*{visibility:hidden;animation:sv 0s 4s forwards}@keyframes sv{to{visibility:visible}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:repeating-conic-gradient(var(--g1) 0 25%,var(--g2) 0 50%) 0 0/64px 64px;color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3,.px{font-weight:700;line-height:1.2}h1,.tt,.gh{font-family:"Press Start 2P","Golos Text",sans-serif;font-weight:400;line-height:1.45}
@@ -386,7 +388,7 @@ function draw(){const P=R.filter(r=>!st||st=='help'||inC(r,st)),k=N(q.trim());le
 function top(){const b=document.querySelector('header').offsetHeight;if(scrollY>b)scrollTo(0,b)}
 $('q').addEventListener('input',e=>{q=e.target.value;draw();top()});
 const T=$('st'),ends=()=>{const m=T.scrollWidth-T.clientWidth;$('sl').hidden=$('sn').hidden=m<4&&T.clientWidth>T.parentNode.clientWidth-120;$('sl').disabled=T.scrollLeft<4;$('sn').disabled=T.scrollLeft>m-4},cen=()=>{const b=T.querySelector('[aria-pressed=true]');if(b)T.scrollLeft=b.offsetLeft-T.offsetLeft-(T.clientWidth-b.offsetWidth)/2;ends()},by1=d=>T.scrollBy({left:d*T.clientWidth*.7,behavior:still?'auto':'smooth'});
-$('sl').onclick=()=>by1(-1);$('sn').onclick=()=>by1(1);T.addEventListener('scroll',ends);addEventListener('resize',ends);document.fonts?.ready.then(cen);
+$('sl').onclick=()=>by1(-1);$('sn').onclick=()=>by1(1);T.addEventListener('scroll',ends);addEventListener('resize',ends);{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Press+Start+2P&display=swap';l.onload=()=>document.fonts?.ready.then(()=>{if(!T.matches(':hover'))cen()});document.head.append(l)}
 T.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const m=T.scrollWidth-T.clientWidth,d=e.deltaY*(e.deltaMode?30:1);if(d<0?T.scrollLeft>1:T.scrollLeft<m-1){e.preventDefault();T.scrollLeft+=d}},{passive:false});
 let back=null;const go=c=>{const [a,b]=c.split('-'),was=st=='help'&&back&&back[0]==c?back[1]:'';st=K[a]||a=='help'?a:'';q=$('q').value=was;back=null;draw();top();cen();if(b&&st=='help')$('h-'+b)?.scrollIntoView()},nav=c=>{if(location.hash.slice(1)==c)go(c);else location.hash=c};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));$('clr').onclick=()=>nav('');$('hm').onclick=e=>{e.preventDefault();nav('')};
@@ -396,7 +398,7 @@ $('list').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(
 const F=(i,t,p)=>`<div class="fr"><span class="slot">${ico(i)}</span><div><b>${t}</b><p>${p}</p></div></div>`;
 $('src').innerHTML=[['tomato','Помидор, кукуруза, капуста','Ломай траву: вместо половины семян пшеницы выпадут семена датапака. Сажай на грядку.'],['rice','Рис','Семена тоже из травы. Сажай на землю под водой глубиной в один блок.'],['chili_pepper','Перец чили','Семена в сундуках адской крепости.'],['grapes','Виноград','Семена в сундуках с припасами на затонувших кораблях.'],['coffee_cherries','Кофейные вишни','Сундуки храма в джунглях или странствующий торговец за 15 изумрудов.'],['any-seed','Больше семян','Положи урожай в компостер: в половине случаев вернётся семечко.'],['hollow_vessel','Полый сосуд, феска, квакнувшая плита','Редкие награды из посылок Физза. Карту к его хижине продаёт картограф 2 уровня за 8 изумрудов и компас.'],['foodie_book','Листки с секретными рецептами','Продаёт мясник за 20 изумрудов и бумагу, ещё лежат в сундуке у хижины Физза.'],['cookbook','«Сборник пивовара»','Сундук с картой на затонувшем корабле. Внутри рецепты вин.']].map(a=>F(...a)).join('');
 $('gr').innerHTML=Object.entries(G).map(([k,g])=>F(k,g[0],g[1].replace(/^./,c=>c.toUpperCase()))).join('');
-go(location.hash.slice(1));
+go(location.hash.slice(1));document.body.classList.add('ok');
 
 // --- настоящие иконки из zip зрителя: читаются только в его браузере, никуда не отправляются ---
 const PK='cnk-icons-v1',VK='cnk-vanilla-1.21.11',AK='cnk-asked',RAW='https://raw.githubusercontent.com/misode/mcmeta/1.21.11-assets/assets/minecraft/textures/';
